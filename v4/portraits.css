@@ -1,0 +1,49 @@
+/* Портреты L7. Маски повторяют кадрирование исходных фотографий. */
+:root{--photo-ground:#eceaeb}
+.specialist .portrait,.portrait-reel>span,#panel .profile-photo,#panel .mini-portrait{background:var(--photo-ground)}
+.portrait:after{display:none}
+img[data-person]{mask-image:var(--matte);mask-size:cover;mask-repeat:no-repeat;mask-position:var(--x,50%) var(--pos,28%)}
+#panel .profile-photo img{mask-position:var(--face-x,50%) var(--face-y,23%)}
+#panel .row .mini-portrait{flex:none;display:block;width:54px;height:62px;overflow:hidden;border-radius:14px;margin:0}
+#panel .row .mini-portrait img{width:100%;height:100%;mask-position:50% 23%;border-radius:0}
+@media(max-width:760px){
+ #panel .profile-photo img{mask-position:var(--face-x,50%) var(--face-y,16%)}
+ #panel .row .mini-portrait{width:46px;height:54px}
+}
+[data-person="abdulaeva"]{--matte:url(assets/mattes/abdulaeva.webp)}
+[data-person="azamatova"]{--matte:url(assets/mattes/azamatova.webp)}
+[data-person="ahmedova-zaira-magomedovna"]{--matte:url(assets/mattes/ahmedova-zaira-magomedovna.webp)}
+[data-person="babaeva"]{--matte:url(assets/mattes/babaeva.webp)}
+[data-person="gadzhieva-madina-halilbegovna"]{--matte:url(assets/mattes/gadzhieva-madina-halilbegovna.webp)}
+[data-person="daitgadzhieva-aminat-magomedovna"]{--matte:url(assets/mattes/daitgadzhieva-aminat-magomedovna.webp)}
+[data-person="dalgatova-patimat-omardibirovna"]{--matte:url(assets/mattes/dalgatova-patimat-omardibirovna.webp)}
+[data-person="dalgatova-soltanat-ibragimovna"]{--matte:url(assets/mattes/dalgatova-soltanat-ibragimovna.webp)}
+[data-person="zakarzhaeva-zaira-magadovna"]{--matte:url(assets/mattes/zakarzhaeva-zaira-magadovna.webp)}
+[data-person="ildarova"]{--matte:url(assets/mattes/ildarova.webp)}
+[data-person="ismailova"]{--matte:url(assets/mattes/ismailova.webp)}
+[data-person="magomedov-omardibir-magomedovich"]{--matte:url(assets/mattes/magomedov-omardibir-magomedovich.webp)}
+[data-person="magomedova-dzhamilya-asadulaevna"]{--matte:url(assets/mattes/magomedova-dzhamilya-asadulaevna.webp)}
+[data-person="magomedovadiana"]{--matte:url(assets/mattes/magomedovadiana.webp)}
+[data-person="magomedova-madina-abdulhalimovna"]{--matte:url(assets/mattes/magomedova-madina-abdulhalimovna.webp)}
+[data-person="mehtihanova"]{--matte:url(assets/mattes/mehtihanova.webp)}
+[data-person="murachuev-mirza-azhubovich"]{--matte:url(assets/mattes/murachuev-mirza-azhubovich.webp)}
+[data-person="muslimova-batibat-magomedaripovna"]{--matte:url(assets/mattes/muslimova-batibat-magomedaripovna.webp)}
+[data-person="mutalimova-kamila-bagautdinovna"]{--matte:url(assets/mattes/mutalimova-kamila-bagautdinovna.webp)}
+[data-person="nuraeva-tamara-shamilevna"]{--matte:url(assets/mattes/nuraeva-tamara-shamilevna.webp)}
+[data-person="nurieva"]{--matte:url(assets/mattes/nurieva.webp)}
+[data-person="omarova"]{--matte:url(assets/mattes/omarova.webp)}
+[data-person="omarovaoksana"]{--matte:url(assets/mattes/omarovaoksana.webp)}
+[data-person="ramazanova"]{--matte:url(assets/mattes/ramazanova.webp)}
+[data-person="saidova-aminat-shamilovna"]{--matte:url(assets/mattes/saidova-aminat-shamilovna.webp)}
+[data-person="saidova"]{--matte:url(assets/mattes/saidova.webp)}
+[data-person="syleimanova"]{--matte:url(assets/mattes/syleimanova.webp)}
+[data-person="sulejmanova-irina-gasnievna"]{--matte:url(assets/mattes/sulejmanova-irina-gasnievna.webp)}
+[data-person="surkhayeva"]{--matte:url(assets/mattes/surkhayeva.webp)}
+[data-person="tagirova-ajsha-gadzhievna"]{--matte:url(assets/mattes/tagirova-ajsha-gadzhievna.webp)}
+[data-person="shaxcinova"]{--matte:url(assets/mattes/shaxcinova.webp)}
+[data-person="shejhmagomedova-zaira-adamovna"]{--matte:url(assets/mattes/shejhmagomedova-zaira-adamovna.webp)}
+[data-person="tereschenko"]{--matte:url(assets/mattes/tereschenko.webp)}
+[data-person="tamaeva-fatima-arslanovna"]{--matte:url(assets/mattes/tamaeva-fatima-arslanovna.webp)}
+[data-person="djabaevam"]{--matte:url(assets/mattes/djabaevam.webp)}
+[data-person="labazanovam"]{--matte:url(assets/mattes/labazanovam.webp)}
+[data-person="rasulovaraisat"]{--matte:url(assets/mattes/rasulovaraisat.webp)}

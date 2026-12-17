@@ -1,0 +1,44 @@
+/* Слой пейзажа расположен позади первого кадра и за прозрачной сценой WebGL. */
+.hero .art{isolation:isolate;background-color:#f9d4dc}
+.hero .coast{
+ position:absolute;pointer-events:none;
+ width:86%;aspect-ratio:2060/763;
+ left:0;top:64%;translate:0 -71.69%;
+ background:url(assets/makhachkala.webp) left top / 100% 100% no-repeat;
+ opacity:.235;mix-blend-mode:multiply;
+ mask-image:linear-gradient(to right,#fff 0% 28%,#0004 44%,#0002 60%,transparent 82%)
+}
+.hero .art::before{z-index:1}
+.hero .art.ready::before{visibility:hidden}
+#studio{z-index:2;transition:none}
+.hero .art::after{z-index:3;pointer-events:none}
+/* The independent horizon slips behind the header as the cover scrolls out.
+   Keep the static translate (which locates the shore) separate from motion. */
+@media screen and (prefers-reduced-motion:no-preference){
+ .hero{view-timeline:--coast-exit block;view-timeline-inset:0}
+ .hero .coast{
+  --rise:-24cqh;
+  transform:translate3d(0,calc(var(--rise) * var(--coast-progress,0)),0)
+ }
+ @supports (animation-timeline:--coast-exit) and (animation-range:exit-crossing 0% exit-crossing 54%){
+  @keyframes coast-push{
+   from{transform:translate3d(0,0,0)}
+   to{transform:translate3d(0,var(--rise),0)}
+  }
+  .hero .coast{
+   animation:coast-push auto linear both;
+   animation-timing-function:cubic-bezier(.33,0,.67,1);
+   animation-timeline:--coast-exit;
+   animation-range:exit-crossing 0% exit-crossing 54%
+  }
+ }
+}
+@media(min-width:540px) and (max-width:960px){
+ .hero .coast{width:78%;top:67%}
+}
+@media(max-width:539px),(max-width:760px) and (max-aspect-ratio:4/5){
+ .hero .coast{
+  width:137%;left:-16.5%;top:77.5%;--rise:-16cqh;
+  mask-image:linear-gradient(to right,#fff 0% 29%,#0001 53%,transparent 71%)
+ }
+}

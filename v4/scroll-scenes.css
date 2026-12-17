@@ -1,0 +1,13 @@
+/* The section boxes stay in normal flow so jump links keep their coordinates. */
+@media screen and (prefers-reduced-motion:no-preference) {
+ #about > * {translate:0 var(--cover-offset,0px)}
+ #about .tour-grid {
+  transform-origin:50% 100%;
+  scale:var(--gallery-scale,1)
+ }
+ #services {position:relative;z-index:1;box-shadow:0 -10px 32px -22px rgb(89 38 60 / 28%)}
+ /* Keep the gallery action above the rounded lip as the photos slide underneath. */
+ #about .tour-grid .go {translate:0 var(--tour-action,0px)}
+ #reviews > * {translate:0 var(--push-offset,0px)}
+ #quick {transform-origin:50% 0;scale:var(--form-scale,1)}
+}
