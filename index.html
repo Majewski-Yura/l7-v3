@@ -9,12 +9,12 @@
   <meta name="description" content="Маммологический центр L7 в Махачкале. Консультации онколога-маммолога, маммография, УЗИ, гинекология и эндокринология. Врачи, цены и адреса двух филиалов.">
   <link rel="icon" href="assets/logo.svg">
   <link rel="preload" href="assets/fonts/lettering.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=42">
-  <link rel="stylesheet" href="quick.css?v=42">
-  <script defer src="clinic-data.js?v=42"></script>
-  <script defer src="app.js?v=42"></script>
-  <script defer src="motion.js?v=42"></script>
-  <script defer src="quick.js?v=42"></script>
+  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="quick.css?v=44">
+  <script defer src="clinic-data.js?v=44"></script>
+  <script defer src="app.js?v=44"></script>
+  <script defer src="motion.js?v=44"></script>
+  <script defer src="quick.js?v=44"></script>
 </head>
 <body id="top">
 <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -266,17 +266,18 @@
   </div>
  </section>
  <section class="wrap" id="quick" aria-labelledby="quick-heading">
+  <div class="quick-art" aria-hidden="true"><img src="assets/handset.webp" width="860" height="1075" alt="" loading="lazy" decoding="async"></div>
   <div class="quick-intro">
    <h2 id="quick-heading">Быстрая <em>запись<svg viewBox="0 0 264 36" aria-hidden="true"><path d="M2 33C66 12 173 -3 239 8C266 13 268 24 253 22"/></svg></em></h2>
-   <p>Оставьте номер телефона, чтобы администратор помог выбрать врача и&nbsp;время приёма.</p>
+   <p>Оставьте номер. Мы перезвоним, поможем выбрать врача и&nbsp;удобное время приёма.</p>
   </div>
   <div class="quick-body">
    <form id="quick-form" method="dialog" autocomplete="off" novalidate>
     <label for="quick-phone">Ваш телефон</label>
-    <div class="quick-field">
+    <label class="quick-field" for="quick-phone">
      <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
      <input type="tel" id="quick-phone" required inputmode="tel" autocomplete="off" placeholder="+7 (900) 000-00-00" aria-describedby="quick-hint quick-phone-error">
-    </div>
+    </label>
     <p id="quick-phone-error" class="quick-error" role="alert"></p>
     <label class="quick-consent">
      <input type="checkbox" id="quick-consent" required autocomplete="off" aria-describedby="quick-consent-error">
@@ -284,8 +285,8 @@
     </label>
     <p id="quick-consent-error" class="quick-error" role="alert"></p>
     <div class="quick-actions">
-     <button class="pill solid" type="submit">Записаться на консультацию <span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></span></button>
-     <p id="quick-hint">Демоверсия. Номер не&nbsp;сохраняется и&nbsp;не&nbsp;отправляется в&nbsp;клинику.</p>
+     <button class="pill solid" type="submit">Перезвоните мне <span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></span></button>
+     <p id="quick-hint">Демоверсия. Номер не&nbsp;сохраняется и&nbsp;не&nbsp;отправляется.</p>
     </div>
    </form>
    <div id="quick-result" hidden>
