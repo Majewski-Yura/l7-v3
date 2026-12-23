@@ -363,3 +363,20 @@ footer{background:#f8f1ef}
 @media(max-width:348px){header .brand span{font-size:10px}.top .small{font-size:12px;padding-inline:10px}}
 @media(min-width:1031px) and (max-width:1130px){.bar{gap:8px;width:96%}nav{gap:12px}.top .pill{padding-inline:16px}}
 .serve p+.flex{margin-top:30px} #directionList{scroll-margin-top:40px}
+
+/* Архив Маммологического форума */
+.forumHistory .mid{font-size:clamp(34px,3.5vw,64px)}
+.forumHistory .forumYear{flex:0 0 21%;font:500 clamp(30px,2.85vw,52px)/1 Cor,Georgia,serif;color:var(--rose);letter-spacing:-.04em}
+.forumHistory .forumTitle{flex:1;min-width:0}
+.forumHistory .forumTitle small{display:block;font-weight:500;color:var(--sub);font-size:clamp(14px,1.08vw,18px);line-height:1.35;letter-spacing:-.02em;margin-top:5px}
+.forumHistory details>div{padding-left:calc(21% + 18px)}
+.forumHistory details>div p{font-size:clamp(16px,1.17vw,20px);margin:0 0 10px}
+.forumHistory details:first-child summary{padding-top:0}
+.forumHistory details[open] summary{padding-bottom:18px}
+@media(max-width:760px){
+ .forumHistory .mid{font-size:clamp(32px,8.7vw,46px)}
+ .forumHistory .forumYear{flex-basis:23%}
+ .forumHistory details>div{padding-left:0}
+ .forumHistory details:first-child{border-top:1px solid var(--line)}
+ .forumHistory details:first-child summary{padding-top:18px}
+}
