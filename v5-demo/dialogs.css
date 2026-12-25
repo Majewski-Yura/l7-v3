@@ -1,0 +1,357 @@
+/* Общий каркас окон */
+:is(#panel,#gallery) {
+ --inset:clamp(24px,3vw,36px);
+ color-scheme:light;
+ width:min(640px,94vw);
+ max-width:100%;
+ max-height:90dvh;
+ padding:0;
+ margin:auto;
+ color:var(--ink);
+ background:#fff;
+ border:0;
+ border-radius:32px;
+ overflow:auto;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+ scrollbar-color:#c9b6bc transparent;
+ scroll-padding-block:94px 18px;
+}
+:is(#panel,#gallery) .circle {
+ width:44px;
+ height:44px;
+ flex:none;
+ border:1px solid var(--line);
+ background:white;
+ color:var(--ink);
+}
+:is(#panel,#gallery) .circle .icon {width:21px;height:21px}
+#panel .panel-head,#gallery .tour-top {
+ display:flex;
+ align-items:center;
+ gap:14px;
+ padding:24px var(--inset) 20px;
+ background:inherit;
+}
+#panel .panel-head {position:sticky;top:0;z-index:2}
+#panel #panel-title,#gallery #tour-heading {
+ flex:1;
+ min-width:0;
+ font:480 clamp(25px,2.55vw,35px)/1.17 var(--type);
+ letter-spacing:-.044em;
+ overflow-wrap:anywhere;
+ text-wrap:balance;
+}
+#panel #panel-body {padding:0 var(--inset) var(--inset)}
+#panel :where(#panel-body>p,#results>p,#callback-info,.note,.box p) {
+ font-size:15px;
+ line-height:1.5;
+ margin:0 0 18px;
+ color:var(--muted);
+}
+#panel :is(#panel-body,form)>.pill {width:100%;margin-top:20px;justify-content:center}
+#panel #panel-body>.note {margin:16px 0 0;font-size:14px}
+#panel #panel-body>.note+.pill {margin-top:16px}
+#panel #panel-body>p:has(+.pill) {margin-bottom:0}
+#panel input:not([type=checkbox]),#panel select {
+ width:100%;
+ min-width:0;
+ height:50px;
+ border:1px solid #ac9da5;
+ border-radius:14px;
+ background-color:#fff;
+ color:var(--ink);
+ padding:0 15px;
+ font:inherit;
+ font-size:16px;
+}
+#panel select {padding-right:6px;text-overflow:ellipsis}
+#panel :is(input:not([type=checkbox]),select):focus {
+ border-color:var(--berry);
+ outline:2px solid var(--berry);
+ outline-offset:-2px;
+}
+#panel input::placeholder {color:var(--muted);opacity:1}
+#panel input[aria-invalid=true] {border-color:var(--berry)}
+#panel input::-webkit-calendar-picker-indicator {opacity:.75;cursor:pointer}
+#panel label {display:block;margin:18px 0 8px;font-size:15px;font-weight:650}
+#panel .box {padding:18px 20px;border-radius:18px;background:var(--wash);font-weight:620;overflow-wrap:anywhere}
+#panel .box p {margin:5px 0 0;font-size:14px;font-weight:500}
+
+/* Меню, каталог и поиск */
+#panel .filters {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:2px 0 16px}
+#panel .row {
+ display:flex;
+ align-items:center;
+ gap:14px;
+ width:100%;
+ padding:17px 0;
+ border-bottom:1px solid var(--line);
+ text-align:left;
+ line-height:1.4;
+ letter-spacing:-.015em;
+ font-weight:600;
+ overflow-wrap:anywhere;
+}
+#panel .row span {flex:1;min-width:0}
+#panel .row small {display:block;margin-top:5px;font-size:13px;line-height:1.45;color:var(--muted);font-weight:500}
+#panel .row b {white-space:nowrap;font-size:15px;font-weight:700}
+#panel .row .icon {flex:none;width:18px;height:18px;color:var(--berry)}
+#panel .row img {width:54px;height:62px;flex:none;object-fit:cover;object-position:50% 23%;border-radius:14px}
+#panel .row:last-child {border-bottom:0}
+
+/* Профиль врача или руководителя */
+#panel:has(.profile) {
+ width:min(1030px,94vw);
+ background:var(--wash);
+ border-radius:36px;
+}
+#panel:has(.profile) .panel-head {
+ height:0;
+ padding:0;
+ background:transparent;
+ pointer-events:none;
+}
+#panel:has(.profile) #panel-title {
+ position:absolute;
+ width:1px;
+ height:1px;
+ overflow:hidden;
+ clip-path:inset(50%);
+}
+#panel:has(.profile) .panel-head .circle {
+ pointer-events:auto;
+ position:absolute;
+ top:26px;
+ border-color:transparent;
+ box-shadow:0 2px 10px #61354a0b;
+}
+#panel:has(.profile) #dismiss {right:26px}
+#panel:has(.profile) #return {left:26px}
+#panel #panel-body:has(.profile) {padding:0}
+#panel .profile {
+ display:grid;
+ grid-template-columns:minmax(0,53fr) minmax(0,47fr);
+ padding:14px;
+}
+#panel .profile-text {
+ align-self:center;
+ padding:clamp(44px,5vw,68px) clamp(26px,4vw,52px);
+ min-width:0;
+}
+#panel:has(#return:not([hidden])) .profile-text {padding-top:72px}
+#panel .profile-text h3 {
+ font:480 clamp(30px,3.6vw,46px)/1.16 var(--type);
+ color:var(--ink);
+ letter-spacing:-.046em;
+ overflow-wrap:anywhere;
+ text-wrap:balance;
+}
+#panel .profile-role {
+ margin-top:22px;
+ color:var(--ink);
+ font-size:clamp(16px,1.5vw,18px);
+ font-weight:470;
+ letter-spacing:-.015em;
+ line-height:1.55;
+ text-wrap:pretty;
+}
+#panel .profile-fee {
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:6px 16px;
+ margin-top:30px;
+ padding-top:18px;
+ border-top:1px solid var(--line);
+ color:var(--muted);
+ font-size:15px;
+}
+#panel .profile-fee strong {font-size:20px;color:var(--ink);white-space:nowrap;letter-spacing:-.03em}
+#panel .profile .pill {margin-top:28px}
+#panel .profile .more {
+ display:flex;
+ align-items:center;
+ width:fit-content;
+ min-height:44px;
+ gap:8px;
+ margin-top:8px;
+ color:var(--berry);
+ font-size:15px;
+}
+#panel .profile .more .icon {width:17px;height:17px}
+#panel .profile-photo {
+ position:relative;
+ min-height:clamp(410px,48vw,548px);
+ overflow:hidden;
+ border-radius:25px;
+ background:var(--wash);
+}
+#panel .profile-photo img {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:var(--face-x,50%) var(--face-y,23%);
+ transform:scale(var(--scale,1));
+ transform-origin:var(--face-x,50%) var(--face-y,30%);
+}
+
+/* Заявка на приём */
+#panel .quick-dates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#panel .quick-dates button {
+ min-height:60px;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:9px 2px;
+ color:var(--ink);
+ text-align:center;
+ font-size:14px;
+ font-weight:650;
+ letter-spacing:-.015em;
+ overflow-wrap:anywhere;
+}
+#panel .quick-dates span {display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:500}
+#panel .quick-dates [aria-pressed=true] {color:var(--berry);background:var(--wash);border-color:var(--berry)}
+#panel .quick-dates button:disabled {color:var(--muted);background:#f6f4f4;cursor:not-allowed}
+#panel .date-field {position:relative}
+#panel .date-field input {cursor:pointer}
+#panel #date-value {
+ position:absolute;
+ inset:4px 44px 4px 9px;
+ display:flex;
+ align-items:center;
+ padding-left:7px;
+ color:var(--ink);
+ background:#fff;
+ font-size:15px;
+ line-height:1.2;
+ pointer-events:none;
+}
+#panel .date-field:focus-within #date-value {display:none}
+#panel #info {margin:10px 0 0;font-size:14px}
+#panel .date-field:has([aria-invalid=true])+#info {color:var(--berry)}
+
+/* Обратный звонок */
+#panel:has(#callback) {
+ bottom:var(--callback-keyboard,0px);
+ max-height:min(92dvh,calc(100dvh - var(--callback-keyboard,0px) - 12px));
+}
+#panel #callback-phone {font-variant-numeric:tabular-nums}
+#panel .callback-consent {
+ display:flex;
+ align-items:flex-start;
+ gap:12px;
+ min-height:44px;
+ margin:18px 0 0;
+ font-size:14px;
+ font-weight:500;
+ line-height:1.55;
+ cursor:pointer;
+}
+#panel #callback-consent {width:20px;height:20px;flex:none;margin:2px 0 0;padding:0;cursor:pointer;accent-color:var(--berry)}
+#panel .callback-consent .link {overflow-wrap:anywhere}
+#panel .callback-error {font-size:14px;color:var(--berry);margin-top:7px}
+#panel .callback-error:empty {margin:0}
+
+/* Фототур */
+#gallery {
+ --inset:clamp(14px,2vw,24px);
+ width:min(94vw,960px,max(380px,calc(144dvh - 326px)));
+ max-height:96dvh;
+ padding:0 var(--inset) 12px;
+}
+#gallery .tour-top {padding:16px 0}
+#gallery #tour-heading {font-size:clamp(23px,2.2vw,30px)}
+#gallery .scene {border-radius:18px;background:var(--wash);overflow:hidden;touch-action:pan-y pinch-zoom}
+#gallery .scene img {display:block;width:100%;height:auto;aspect-ratio:3/2;max-height:calc(96dvh - 223px);object-fit:contain}
+#gallery .tour-controls {display:flex;gap:10px;align-items:center;padding:12px 0}
+#gallery .tour-controls>div {flex:1;display:flex;align-items:baseline;gap:18px}
+#gallery #prev-photo .icon {transform:rotate(180deg)}
+#gallery #tour-no {color:var(--berry);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gallery #tour-caption {font-size:17px;font-weight:610;line-height:1.35;letter-spacing:-.02em}
+#gallery #tour-thumbs {
+ position:relative;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ overflow-x:auto;
+ overscroll-behavior-inline:contain;
+ padding:6px;
+ scrollbar-width:thin;
+ scrollbar-color:#c9a5af transparent;
+}
+#gallery #tour-thumbs button {position:relative;flex:0 0 58px;height:44px;border-radius:9px;background:var(--wash)}
+#gallery #tour-thumbs img {display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:.7}
+#gallery #tour-thumbs button[aria-current=true]::after {
+ content:"";
+ position:absolute;
+ inset:-3px;
+ border:2px solid var(--berry);
+ border-radius:12px;
+ pointer-events:none;
+}
+#gallery #tour-thumbs button:is([aria-current=true],:hover,:focus-visible) img {opacity:1}
+#gallery #tour-thumbs button:focus-visible {outline:2px solid var(--ink);outline-offset:4px}
+@media(hover:hover) {
+ :is(#panel,#gallery) .circle:hover,#panel:has(.profile) .circle:hover {background:var(--berry);border-color:var(--berry);color:white}
+ #panel .row:hover {color:var(--berry)}
+ #panel .quick-dates button:enabled:hover {border-color:var(--berry);background:var(--wash);color:var(--berry)}
+}
+@media(max-width:760px) {
+ #panel {
+  --inset:20px;
+  width:100%;
+  max-height:94dvh;
+  margin:auto 0 0;
+  border-radius:24px 24px 0 0;
+  padding-bottom:env(safe-area-inset-bottom);
+ }
+ #panel .panel-head {padding:16px var(--inset);gap:10px}
+ #panel #panel-title {font-size:24px}
+ #panel .row {gap:10px;font-size:15px}
+ #panel .row b {font-size:14px}
+ #panel .row img {width:46px;height:54px}
+ #panel:has(.profile) {width:100%;border-radius:24px 24px 0 0}
+ #panel:has(.profile) .panel-head .circle {top:20px}
+ #panel:has(.profile) #dismiss {right:20px}
+ #panel:has(.profile) #return {left:20px}
+ #panel .profile {grid-template-columns:minmax(0,1fr);padding:10px}
+ #panel .profile-photo {grid-row:1;min-height:0;height:clamp(210px,66vw,330px);border-radius:17px}
+ #panel .profile-photo img {object-position:var(--face-x,50%) var(--face-y,16%)}
+ #panel .profile-text,#panel:has(#return:not([hidden])) .profile-text {padding:22px 12px 12px}
+ #panel .profile-text h3 {font-size:clamp(27px,7.75vw,34px)}
+ #panel .profile-role {font-size:16px;margin-top:14px}
+ #panel .profile-fee {margin-top:18px;padding-top:12px}
+ #panel .profile .pill {width:100%;justify-content:center;margin-top:20px}
+ #panel .profile .more {margin-inline:auto;margin-top:6px}
+ #gallery .tour-controls>div {display:block}
+ #gallery #tour-caption {display:block;font-size:15px}
+ #gallery #tour-no {font-size:12px}
+}
+@media(min-width:600px) and (max-width:760px) and (max-height:500px) {
+ #panel .profile {grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+ #panel .profile-photo {grid-column:2;height:auto;min-height:320px}
+ #panel .profile-text {padding:24px 20px 12px 10px}
+ #panel:has(#return:not([hidden])) .profile-text {padding-top:62px}
+ #panel .profile-text h3 {font-size:27px}
+ #panel .profile-role {font-size:15px}
+ #panel .profile .pill {margin-top:16px}
+}
+@media(max-width:400px) {
+ #panel {--inset:16px}
+ #panel .quick-dates {gap:5px}
+ #panel .quick-dates :is(button,span) {font-size:clamp(12px,3.4vw,13.5px)}
+ #panel .profile-text,#panel:has(#return:not([hidden])) .profile-text {padding-inline:8px}
+}
+@media(max-height:460px) {
+ #panel .panel-head {padding-block:8px}
+ #panel {scroll-padding-top:70px}
+ #gallery {width:min(94vw,720px);padding-bottom:0}
+ #gallery #tour-thumbs {display:none}
+ #gallery .scene img {max-height:max(90px,calc(96dvh - 132px))}
+ #gallery .tour-top,#gallery .tour-controls {padding-block:6px}
+ #gallery #tour-caption {font-size:14px}
+}

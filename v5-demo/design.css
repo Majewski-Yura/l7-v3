@@ -1,0 +1,47 @@
+/* Общая сетка, типографика и цвета главной страницы */
+:root {
+ --ink:#3e4145;--body:#52555b;--muted:#625c60;--dark:#76374d;--hot:var(--dark);
+ --berry:#994966;--light:#f6eeef;--hint:#f4efed;--paper:#fefdfb;--wash:#f8f3f3;
+ --wrap:min(89.4vw,1520px);
+}
+body{font-weight:500}
+.hero .actions{flex-wrap:nowrap}
+.hero .pill{line-height:1.3}
+.hero .pill:hover{color:#fff;background:var(--dark)}
+.hero .pill span{transition:transform .32s var(--ease)}
+.hero .pill:hover span{transform:rotate(45deg)}
+.hero p{letter-spacing:-.016em}
+.section-label h2{
+ font:510 clamp(38px,4.65vw,84px)/1.05 var(--type);
+ letter-spacing:-.059em;color:var(--ink)
+}
+.section-label h2 em{color:var(--berry);font:italic 500 1.09em/.99 Cormorant,Georgia,serif;letter-spacing:-.021em;white-space:nowrap}
+.row-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.row-heading .go{position:static;margin:0}
+.row-heading .go:hover,.reviews-bottom .go:hover{background:var(--rose)}
+.split .section-label h2{font-size:clamp(36px,3.85vw,72px)}
+#services .section-label h2 em,#questions .section-label h2 em{display:block}
+#services .frequent{margin-top:5px}
+#about .lead{max-width:24em;letter-spacing:-.046em;font-weight:500;line-height:1.18;font-size:clamp(28px,2.8vw,50px);text-wrap:pretty}
+#about .facts strong{font-weight:480;letter-spacing:-.065em}
+#about .facts p,.tariff span,.tariff strong{font-weight:530}
+.test{border-radius:var(--radius)}
+.test h3{font-size:clamp(28px,2.55vw,46px);font-weight:520;letter-spacing:-.05em}
+.test .optical{width:108%;margin-inline:-4%;max-width:none}
+.specialist .portrait{aspect-ratio:1}
+#panel #panel-title,#gallery #tour-heading,#panel .profile-text h3{font-weight:520;letter-spacing:-.048em}
+@media(max-width:1000px){
+ #about .lead{font-size:clamp(24px,3.1vw,31px)}
+}
+@media(max-width:760px){
+ :root{--wrap:89vw}
+ .section-label h2,.split .section-label h2{font-size:clamp(32px,9.08vw,50px);text-wrap:balance}
+ .section-label.row-heading,.split .section-label{flex-direction:row;align-items:center;gap:18px}
+ .section-label .go{position:static;margin:0}
+ #services .section-label h2 em,#questions .section-label h2 em{display:inline}
+ #services .section-label{justify-content:space-between}
+ #about .lead{font-size:clamp(22px,5.6vw,31px);line-height:1.24}
+ .test .optical{width:111%;margin-inline:-5.5%}
+ .test h3{font-size:clamp(24px,6.1vw,32px)}
+ #services .frequent{margin-top:0}
+}
